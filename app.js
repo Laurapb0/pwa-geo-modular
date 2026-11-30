@@ -31,7 +31,7 @@ function mostrarCargando(texto) {
 function ocultarCargando() { ocultar('cargando'); }
 
 function mostrarMensajeError(texto) {
-  $('mensaje-error').textContent = '⚠️ ' + texto;
+  $('mensaje-error').textContent = 'Aviso: ' + texto;
   mostrar('mensaje-error');
 }
 
@@ -48,7 +48,7 @@ function esPwaInstalada() {
 
 function actualizarEstadoPermiso() {
   return consultarEstadoPermisoGeo().then(function (estado) {
-    var textos = { granted: 'concedido ✅', denied: 'bloqueado ⛔', prompt: 'sin decidir ❔' };
+    var textos = { granted: 'concedido', denied: 'bloqueado', prompt: 'sin decidir' };
     $('estado-permiso').textContent = textos[estado] || estado;
     return estado;
   });
@@ -162,7 +162,7 @@ function sucursalMasCercana(lat, lon) {
 function renderizarResultadoUbicacion(ubicacion) {
   var calidad = clasificarPrecision(ubicacion.precisionMetros);
   var badge = $('badge-precision');
-  badge.textContent = (calidad.nivel === 'alta' ? '🛰️ ' : '📶 ') + calidad.etiqueta;
+  badge.textContent = calidad.etiqueta;
   badge.className = 'badge ' + calidad.nivel;
 
   $('res-lat').textContent = ubicacion.latitud.toFixed(6);
@@ -212,10 +212,10 @@ function instruccionesReactivarPermiso() {
       'Recuerda: Safari y la PWA de pantalla de inicio guardan permisos por separado.';
   }
   if (plataforma === 'android') {
-    return 'Para reactivarlo en Android: toca el ícono 🔒 junto a la dirección › Permisos › Ubicación › Permitir. ' +
+    return 'Para reactivarlo en Android: toca el ícono de candado junto a la dirección › Permisos › Ubicación › Permitir. ' +
       'Verifica también que la Ubicación del teléfono esté encendida.';
   }
-  return 'Para reactivarlo: haz clic en el ícono 🔒 (o de ajustes) a la izquierda de la barra de direcciones › Ubicación › Permitir, y recarga la página.';
+  return 'Para reactivarlo: haz clic en el ícono de candado (o de ajustes) a la izquierda de la barra de direcciones › Ubicación › Permitir, y recarga la página.';
 }
 
 function guardarZonaManual() {

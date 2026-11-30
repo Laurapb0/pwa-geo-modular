@@ -1,11 +1,12 @@
 :root {
-  --primario: #1e5eff;
-  --primario-osc: #1546c4;
-  --fondo: #f4f6fb;
+  --primario: #2b2b2b;
+  --primario-osc: #111111;
+  --sobre-primario: #ffffff;
+  --fondo: #f5f5f5;
   --tarjeta: #ffffff;
-  --texto: #1b2333;
-  --suave: #5b6578;
-  --borde: #dfe3ec;
+  --texto: #1a1a1a;
+  --suave: #5f5f5f;
+  --borde: #dedede;
   --alta: #13a067;
   --aprox: #d98200;
   --error: #c62e3c;
@@ -13,11 +14,14 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --fondo: #10141c;
-    --tarjeta: #1a202b;
-    --texto: #e7ebf3;
-    --suave: #9aa4b6;
-    --borde: #2c3442;
+    --primario: #e6e6e6;
+    --primario-osc: #ffffff;
+    --sobre-primario: #121212;
+    --fondo: #121212;
+    --tarjeta: #1e1e1e;
+    --texto: #ececec;
+    --suave: #a0a0a0;
+    --borde: #333333;
   }
 }
 
@@ -33,7 +37,7 @@ body {
 
 .barra {
   background: var(--primario);
-  color: #fff;
+  color: var(--sobre-primario);
   padding: 20px 16px;
 }
 .barra h1 { margin: 0; font-size: 1.35rem; }
@@ -82,7 +86,7 @@ textarea, input, select {
   cursor: pointer;
   min-height: 44px; /* tamaño táctil recomendado */
 }
-.btn.primario { background: var(--primario); color: #fff; }
+.btn.primario { background: var(--primario); color: var(--sobre-primario); }
 .btn.primario:hover { background: var(--primario-osc); }
 .btn.secundario { background: transparent; color: var(--primario); border: 1px solid var(--primario); }
 
