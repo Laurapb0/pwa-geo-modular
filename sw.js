@@ -1,5 +1,5 @@
 // sw.js - Service Worker con precaché del App Shell (rutas relativas)
-var CACHE_NOMBRE = 'geo-consciente-v2';
+var CACHE_NOMBRE = 'geo-consciente-v3';
 
 var APP_SHELL = [
   './',
